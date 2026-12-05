@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://empereur-mage.github.io/portfolio-cybersec/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#5B47F5">
-<meta name="build" content="v4-animations">
+<meta name="build" content="v5-grille-sombre">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316122B'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V9z' fill='none' stroke='%237B6BFF' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M12.5 16l2.5 2.5 4.5-5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -90,6 +90,12 @@ button{font:inherit;color:inherit}
 .sweep{position:absolute;top:-30%;bottom:-30%;left:0;width:46%;filter:blur(1px);background:linear-gradient(100deg,transparent,#B3A8FF 40%,#5B47F5 50%,#B3A8FF 60%,transparent);animation:sweep 8s linear infinite}
 .sweep.two{width:30%;opacity:.55;animation-duration:13s;animation-delay:-6s;background:linear-gradient(100deg,transparent,#9FE8C8 45%,#3DDC97 50%,#9FE8C8 55%,transparent)}
 @keyframes sweep{0%{transform:translateX(-120%) skewX(-14deg)}100%{transform:translateX(330%) skewX(-14deg)}}
+/* même quadrillage, version discrète pour les sections sombres */
+.grid-dark{position:absolute;inset:0;pointer-events:none;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 58% 62% at 50% 45%,rgba(0,0,0,.12) 35%,#000 92%);mask-image:radial-gradient(ellipse 58% 62% at 50% 45%,rgba(0,0,0,.12) 35%,#000 92%)}
+.grid-dark::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:34px 34px}
+.grid-dark .bg-lit{opacity:.5}
+.grid-dark .sweep{animation-duration:11s}
+.grid-dark .sweep.two{animation-duration:17s}
 
 .hero{position:relative;padding:84px 0 96px;overflow:hidden}
 .hero::before{content:"";position:absolute;left:50%;top:-180px;width:900px;height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(91,71,245,.16),transparent);pointer-events:none;animation:breathe-halo 7s ease-in-out infinite}
@@ -223,6 +229,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.2vw,2.9rem)
 .final-box::before{content:"";position:absolute;width:640px;height:640px;left:50%;bottom:-460px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(91,71,245,.6),transparent);pointer-events:none;animation:rise 6s ease-in-out infinite}
 @keyframes rise{50%{transform:translateX(-50%) scale(1.18);opacity:.75}}
 .final-box>*{position:relative}
+.final-box>.grid-dark{position:absolute}
 .final-box h2{color:#fff;margin:0 auto;max-width:16ch}
 .final-box .it{color:#A397FF}
 .final-box p{color:var(--night-muted);max-width:30rem;margin:16px auto 0}
@@ -359,6 +366,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   </section>
 
   <section id="projets" class="dark">
+    <div class="grid-dark" aria-hidden="true"><div class="bg-lit"><div class="sweep"></div><div class="sweep two"></div></div></div>
     <div class="wrap">
       <div class="head rv">
         <div><span class="label"><span lang="fr">Projets</span><span lang="en">Projects</span></span>
@@ -515,6 +523,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   <div class="final" id="contact">
     <div class="wrap">
       <div class="final-box rv">
+        <div class="grid-dark" aria-hidden="true"><div class="bg-lit"><div class="sweep"></div></div></div>
         <h2 lang="fr">Un système à tester ? <span class="it">Parlons-en.</span></h2>
         <h2 lang="en">Got a system to test? <span class="it">Let's talk.</span></h2>
         <p lang="fr">Audit, test d'intrusion, stage ou collaboration. Je réponds sous 48&nbsp;heures.</p>
