@@ -12,14 +12,15 @@ Pentest en lab, audit de sécurité des SI (ISO 27002, EBIOS RM, NIST CSF) et ar
 
 ## Contenu
 
-- Méthode de test, de la reconnaissance au rapport de correctifs
+- Services : test d'intrusion, audit de sécurité, architecture réseau
+- Méthode de test en quatre étapes, de la reconnaissance au correctif
 - Travaux : audit complet d'une organisation, réseau multi-sites avec VPN IPsec, détection d'intrusion, scanner de ports Python, recherche sur les IDS Wi-Fi
 - Compétences, parcours et contact
 - Version française et anglaise (bouton FR / EN)
 
 ## Technique
 
-Une seule page HTML et CSS, sans framework ni dépendance externe. Polices auto-hébergées (Archivo et Source Serif 4, licence OFL), accessible au clavier, adaptée au mobile, et qui respecte le réglage « réduire les animations ».
+Une seule page HTML et CSS, sans framework ni dépendance externe. Polices auto-hébergées (Bricolage Grotesque, DM Sans, JetBrains Mono et Instrument Serif, licence OFL), accessible au clavier, adaptée au mobile, et qui respecte le réglage « réduire les animations ».
 
 Hébergé avec GitHub Pages depuis la branche `main`.
 
