@@ -1,33 +1,30 @@
-# 🛡️ Portfolio Cybersécurité – Empereur Mage
+# Mohamed Kano — Portfolio sécurité offensive
 
-Bienvenue sur mon portfolio personnel dédié à la cybersécurité, au développement Python et à l’automatisation d’outils de défense numérique.
+Je trouve les failles. Puis je les referme.
+
+Pentest en lab, audit de sécurité des SI (ISO 27002, EBIOS RM, NIST CSF) et architecture réseau segmentée. Étudiant en Master Sécurité des systèmes d'information.
+
+**Site :** https://empereur-mage.github.io/portfolio-cybersec/
+
 <p align="center">
-  <img src="https://github.com/Empereur-mage/portfolio-cybersec/raw/master/screenshot.png" alt="Aperçu du site" width="800"/>
+  <img src="screenshot.png" alt="Aperçu du portfolio" width="800">
 </p>
 
+## Contenu
 
+- Méthode de test, de la reconnaissance au rapport de correctifs
+- Travaux : audit complet d'une organisation, réseau multi-sites avec VPN IPsec, détection d'intrusion, scanner de ports Python, recherche sur les IDS Wi-Fi
+- Compétences, parcours et contact
+- Version française et anglaise (bouton FR / EN)
 
-🎯 Mon objectif : prouver mes compétences pratiques en sécurité informatique et en programmation.
+## Technique
 
----
+Une seule page HTML et CSS, sans framework ni dépendance externe. Polices auto-hébergées (Archivo et Source Serif 4, licence OFL), accessible au clavier, adaptée au mobile, et qui respecte le réglage « réduire les animations ».
 
-## 🌐 Portfolio en ligne
+Hébergé avec GitHub Pages depuis la branche `main`.
 
-👉 [Voir le site](https://empereur-mage.github.io/portfolio-cybersec)
+## Contact
 
----
+medstart4@gmail.com · [LinkedIn](https://www.linkedin.com/in/mohamed-kano-2006a521b/) · [GitHub](https://github.com/Empereur-mage)
 
-## 🔧 Technologies utilisées
-
-- HTML5 + CSS3 + JavaScript (dans un seul fichier pour la version actuelle)
-- Design responsive (adapté mobile)
-- Hébergement via GitHub Pages
-
----
-
-## 👨‍💻 Auteur
-
-**Empereur Mage**  
-Étudiant passionné de cybersécurité et diplômé en informatique fondamentale.  
-📧 Contact : medstart4@gmail.com  
-🐙 GitHub : [Empereur-mage](https://github.com/Empereur-mage)
+Tous les tests présentés ont été réalisés en lab ou sur un périmètre autorisé.
