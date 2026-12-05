@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://empereur-mage.github.io/portfolio-cybersec/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#5B47F5">
+<meta name="build" content="v4-animations">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316122B'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V9z' fill='none' stroke='%237B6BFF' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M12.5 16l2.5 2.5 4.5-5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -82,9 +83,31 @@ button{font:inherit;color:inherit}
 .lang:hover{color:var(--accent);border-color:var(--accent)}
 
 /* hero */
+/* fond quadrillé animé : les lignes s'allument au passage d'un faisceau */
+.bg-grid{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg-grid::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#E7E5F1 1px,transparent 1px),linear-gradient(90deg,#E7E5F1 1px,transparent 1px);background-size:34px 34px}
+.bg-lit{position:absolute;inset:0;opacity:.8;-webkit-mask-image:linear-gradient(#000 1px,transparent 1px),linear-gradient(90deg,#000 1px,transparent 1px);mask-image:linear-gradient(#000 1px,transparent 1px),linear-gradient(90deg,#000 1px,transparent 1px);-webkit-mask-size:34px 34px;mask-size:34px 34px}
+.sweep{position:absolute;top:-30%;bottom:-30%;left:0;width:46%;filter:blur(1px);background:linear-gradient(100deg,transparent,#B3A8FF 40%,#5B47F5 50%,#B3A8FF 60%,transparent);animation:sweep 8s linear infinite}
+.sweep.two{width:30%;opacity:.55;animation-duration:13s;animation-delay:-6s;background:linear-gradient(100deg,transparent,#9FE8C8 45%,#3DDC97 50%,#9FE8C8 55%,transparent)}
+@keyframes sweep{0%{transform:translateX(-120%) skewX(-14deg)}100%{transform:translateX(330%) skewX(-14deg)}}
+
 .hero{position:relative;padding:84px 0 96px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:22px 22px;mask-image:radial-gradient(ellipse 60% 55% at 50% 35%,#000 15%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 35%,#000 15%,transparent 72%);pointer-events:none}
+.hero::before{content:"";position:absolute;left:50%;top:-180px;width:900px;height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(91,71,245,.16),transparent);pointer-events:none;animation:breathe-halo 7s ease-in-out infinite}
+@keyframes breathe-halo{50%{opacity:.55;transform:translateX(-50%) scale(1.08)}}
 .hero .wrap{position:relative;text-align:center}
+.enter{animation:enter .9s cubic-bezier(.16,.84,.44,1) both;animation-delay:var(--d,0s)}
+@keyframes enter{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.rot{display:block;white-space:nowrap;transition:opacity .45s ease,transform .45s ease,filter .45s ease}
+.rot.out{opacity:0;transform:translateY(-10px);filter:blur(8px)}
+.rot.pre{opacity:0;transform:translateY(10px);filter:blur(8px);transition:none}
+.glow{position:relative;overflow:hidden;animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 12px 44px -6px rgba(91,71,245,.95),inset 0 1px 0 rgba(255,255,255,.18)}}
+.glow::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.6s ease-in-out infinite;pointer-events:none}
+.glow:hover::after{opacity:0}
+@keyframes shine{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+.pulse{position:relative}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ok);animation:ping 1.6s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{75%,100%{transform:scale(2.4);opacity:0}}
 .pill{display:inline-flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.38rem .85rem;font-size:.86rem;font-weight:500;color:var(--muted);margin-bottom:26px}
 .pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2.2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,.55)}70%,100%{box-shadow:0 0 0 8px rgba(61,220,151,0)}}
@@ -117,7 +140,7 @@ h1 .it{font-size:1.08em}
 
 /* sections */
 section{padding:112px 0}
-.white{background:var(--surface)}
+.white{background:rgba(255,255,255,.74)}
 .head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:56px}
 h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.2vw,2.9rem);line-height:1.06;letter-spacing:-.03em;margin:0;max-width:17ch}
 .head p{margin:0;color:var(--muted);font-size:1.05rem;max-width:30rem}
@@ -136,15 +159,23 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.2vw,2.9rem)
 .step.key .ico{background:var(--accent);color:#fff}
 .ico{width:42px;height:42px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:18px}
 .ico svg{width:20px;height:20px}
+.step .ico,.mini .ico{animation:bob 3.4s ease-in-out infinite}
+.step:nth-child(2) .ico,.mini:nth-child(2) .ico{animation-delay:-.85s}
+.step:nth-child(3) .ico,.mini:nth-child(3) .ico{animation-delay:-1.7s}
+.step:nth-child(4) .ico,.mini:nth-child(4) .ico{animation-delay:-2.55s}
+@keyframes bob{50%{transform:translateY(-4px)}}
 
 /* projects */
 .dark{background:var(--night);color:#fff;position:relative;overflow:hidden}
-.dark::before{content:"";position:absolute;width:760px;height:760px;right:-260px;top:-380px;background:radial-gradient(closest-side,rgba(91,71,245,.32),transparent);pointer-events:none}
+.dark::before{content:"";position:absolute;width:760px;height:760px;right:-260px;top:-380px;background:radial-gradient(closest-side,rgba(91,71,245,.34),transparent);pointer-events:none;animation:drift 24s ease-in-out infinite alternate}
+.dark::after{content:"";position:absolute;width:620px;height:620px;left:-220px;bottom:-300px;background:radial-gradient(closest-side,rgba(61,220,151,.1),transparent);pointer-events:none;animation:drift 30s ease-in-out -10s infinite alternate}
+@keyframes drift{to{transform:translate(-14%,12%) scale(1.15)}}
 .dark .wrap{position:relative}
 .dark .head p{color:var(--night-muted)}
 .dark .label{color:#9D8FFF}
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
-.fcard{background:var(--night-2);border:1px solid var(--night-line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.fcard{background:linear-gradient(var(--night-2),var(--night-2)) padding-box,linear-gradient(135deg,rgba(91,71,245,.7),rgba(255,255,255,.06) 45%,rgba(61,220,151,.45)) border-box;background-size:100% 100%,220% 220%;border:1px solid transparent;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;animation:edge 12s ease-in-out infinite alternate}
+@keyframes edge{to{background-position:0 0,100% 50%}}
 .visual{height:210px;border-bottom:1px solid var(--night-line);display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 0%,#211B42,#17132B 70%)}
 .fbody{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
 .meta{display:flex;gap:8px;margin-bottom:12px}
@@ -189,7 +220,8 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.2vw,2.9rem)
 /* final */
 .final{padding:24px 0 104px}
 .final-box{position:relative;background:var(--night);color:#fff;border-radius:28px;padding:76px 32px;text-align:center;overflow:hidden}
-.final-box::before{content:"";position:absolute;width:640px;height:640px;left:50%;bottom:-460px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(91,71,245,.6),transparent);pointer-events:none}
+.final-box::before{content:"";position:absolute;width:640px;height:640px;left:50%;bottom:-460px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(91,71,245,.6),transparent);pointer-events:none;animation:rise 6s ease-in-out infinite}
+@keyframes rise{50%{transform:translateX(-50%) scale(1.18);opacity:.75}}
 .final-box>*{position:relative}
 .final-box h2{color:#fff;margin:0 auto;max-width:16ch}
 .final-box .it{color:#A397FF}
@@ -231,6 +263,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   .term-title{display:none}
   .final-box{padding:56px 22px}
   .hero .cta .btn{width:100%;max-width:320px;justify-content:center}
+  h1 .rot{font-size:.98em}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -240,6 +273,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 </style>
 </head>
 <body>
+<div class="bg-grid" aria-hidden="true"><div class="bg-lit"><div class="sweep"></div><div class="sweep two"></div></div></div>
 <a class="skip" href="#projets"><span lang="fr">Aller aux projets</span><span lang="en">Skip to projects</span></a>
 
 <header class="nav" id="nav">
@@ -259,17 +293,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <span class="pill"><span class="pulse" aria-hidden="true"></span><span lang="fr">Disponible pour stages et missions</span><span lang="en">Available for internships and projects</span></span>
-      <h1 lang="fr">Je trouve les failles <span class="it">avant les autres.</span></h1>
-      <h1 lang="en">I find the flaws <span class="it">before anyone else.</span></h1>
-      <p class="sub" lang="fr">Pentest, audit de sécurité et architecture réseau. Je teste vos systèmes comme un attaquant, puis je vous livre le correctif de chaque faille.</p>
-      <p class="sub" lang="en">Penetration testing, security audits and network architecture. I test your systems like an attacker, then hand you the fix for every flaw.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="#projets"><span lang="fr">Voir mes projets</span><span lang="en">See my projects</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="pill enter" style="--d:.05s"><span class="pulse" aria-hidden="true"></span><span lang="fr">Disponible pour stages et missions</span><span lang="en">Available for internships and projects</span></span>
+      <h1 lang="fr" class="enter" style="--d:.15s"><span class="sr">Je trouve les failles avant les autres, puis je les corrige.</span><span aria-hidden="true">Je trouve les failles <span class="it rot" data-words="avant les autres.|avant les pirates.|et je les corrige.">avant les autres.</span></span></h1>
+      <h1 lang="en" class="enter" style="--d:.15s"><span class="sr">I find the flaws before anyone else, then I fix them.</span><span aria-hidden="true">I find the flaws <span class="it rot" data-words="before anyone else.|before attackers do.|and then I fix them.">before anyone else.</span></span></h1>
+      <p class="sub enter" style="--d:.3s" lang="fr">Pentest, audit de sécurité et architecture réseau. Je teste vos systèmes comme un attaquant, puis je vous livre le correctif de chaque faille.</p>
+      <p class="sub enter" style="--d:.3s" lang="en">Penetration testing, security audits and network architecture. I test your systems like an attacker, then hand you the fix for every flaw.</p>
+      <div class="cta enter" style="--d:.45s">
+        <a class="btn btn-primary glow" href="#projets"><span lang="fr">Voir mes projets</span><span lang="en">See my projects</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost" href="#contact"><span lang="fr">Discutons de votre système</span><span lang="en">Let's talk about your system</span></a>
       </div>
 
-      <div class="term">
+      <div class="term enter" style="--d:.65s">
         <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="term-title">visiteur@empereur-mage: ~</span><span class="badge">LAB</span></div>
         <div class="screen" id="screen">
           <pre id="out" role="log" aria-live="polite"></pre>
@@ -613,6 +647,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   document.getElementById("lang").addEventListener("click",function(){
     var n=root.lang==="fr"?"en":"fr";try{localStorage.setItem(key,n)}catch(e){}setLang(n);
   });
+
+  /* ---------- fin du titre qui change ---------- */
+  if(!reduce){
+    var rots=document.querySelectorAll(".rot"),k=0;
+    setInterval(function(){
+      k++;
+      rots.forEach(function(el){
+        var w=el.dataset.words.split("|"),next=w[k%w.length];
+        el.classList.add("out");
+        setTimeout(function(){
+          el.textContent=next;el.classList.remove("out");el.classList.add("pre");
+          void el.offsetWidth;el.classList.remove("pre");
+        },450);
+      });
+    },3400);
+  }
 
   /* ---------- copier l'email ---------- */
   var copyBtn=document.getElementById("copy"),label=document.getElementById("copy-label"),status=document.getElementById("copy-status");
