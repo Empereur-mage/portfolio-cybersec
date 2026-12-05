@@ -12,10 +12,10 @@ Pentest en lab, audit de sécurité des SI (ISO 27002, EBIOS RM, NIST CSF) et ar
 
 ## Contenu
 
-- Services : test d'intrusion, audit de sécurité, architecture réseau
+- Terminal interactif dans le hero : tapez `help`, `whoami`, `projets`, `contact` ou `scan`
 - Méthode de test en quatre étapes, de la reconnaissance au correctif
-- Travaux : audit complet d'une organisation, réseau multi-sites avec VPN IPsec, détection d'intrusion, scanner de ports Python, recherche sur les IDS Wi-Fi
-- Compétences, parcours et contact
+- Projets phares illustrés (audit, réseau multi-sites) et autres travaux
+- Stack, parcours et contact (copie de l'email en un clic)
 - Version française et anglaise (bouton FR / EN)
 
 ## Technique
