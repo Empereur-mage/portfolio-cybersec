@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohamed Kano · Pentest & sécurité offensive</title>
-<meta name="description" content="Mohamed Kano (Empereur Mage) : pentest en lab, audit de sécurité des SI et architecture réseau. Je trouve les failles et je livre le correctif.">
-<meta property="og:title" content="Mohamed Kano · Pentest & sécurité offensive">
-<meta property="og:description" content="Je trouve les failles avant les autres, et je livre le correctif qui va avec.">
+<meta name="description" content="Mohamed Kano (Empereur Mage): lab penetration testing, information security audits and network architecture. I find the flaws and deliver the fix.">
+<meta property="og:title" content="Mohamed Kano · Pentesting & offensive security">
+<meta property="og:description" content="I find the flaws before anyone else, and deliver the fix that goes with them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://empereur-mage.github.io/portfolio-cybersec/">
 <meta property="og:image" content="https://empereur-mage.github.io/portfolio-cybersec/og.png">
@@ -271,6 +271,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   .final-box{padding:56px 22px}
   .hero .cta .btn{width:100%;max-width:320px;justify-content:center}
   h1 .rot{font-size:.98em}
+  /* phones: pause the costliest paint loops (blurred beams, glowing button, card border) */
+  .sweep{display:none}
+  .glow,.glow::after,.fcard{animation:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -313,12 +316,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       <div class="term enter" style="--d:.65s">
         <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="term-title">visiteur@empereur-mage: ~</span><span class="badge">LAB</span></div>
         <div class="screen" id="screen">
-          <pre id="out" role="log" aria-live="polite"></pre>
+          <pre id="out"></pre>
           <form class="prompt" id="prompt" hidden autocomplete="off">
             <label for="cmd">$</label>
             <input id="cmd" type="text" spellcheck="false" autocapitalize="off" placeholder="help" aria-label="Commande">
           </form>
         </div>
+        <p class="sr" id="term-sr" aria-live="polite"></p>
         <div class="term-cmds">
           <span lang="fr">Essayez :</span><span lang="en">Try:</span>
           <button class="cmd" type="button" data-cmd="whoami">whoami</button>
@@ -561,7 +565,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   /* ---------- terminal ---------- */
   var out=document.getElementById("out"),screen=document.getElementById("screen"),
       form=document.getElementById("prompt"),input=document.getElementById("cmd");
-  var busy=false,timer=null,history=[],hi=0,introDone=false,started=false;
+  var busy=false,timer=null,history=[],hi=0,introDone=false,started=false,mark=-1,srOut=document.getElementById("term-sr");
 
   var SCAN={
     fr:[["d","PORT     STATE  SERVICE  VERSION\n"],["d","22/tcp   open   ssh      OpenSSH 7.2\n"],["d","80/tcp   open   http     Apache 2.4.18\n"],["d","445/tcp  open   smb      Samba 4.3.11\n"],["w","[!] 3 services obsolètes détectés\n"],["x","[CRITIQUE] "],["c","Signature SMB désactivée (CVSS 8.1)\n"],["f","  correctif : activer la signature SMB, limiter le port 445 au VLAN serveurs\n"],["p","[ok] "],["c","Rapport généré : rapport-lab.pdf\n"]],
@@ -597,6 +601,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     var c=(raw||"").trim().toLowerCase();
     if(busy)return;
     if(c){history.push(c);hi=history.length}
+    mark=out.textContent.length;
     var go=function(){
       if(!c){done();return}
       var k=ALIAS[c]||c;
@@ -610,7 +615,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     if(typed){out.appendChild(sp("p","$ "));out.appendChild(sp("c",raw+"\n"));go()}
     else typeCmd(c,go);
   }
-  function done(){busy=false;bottom()}
+  // announce each finished command once, instead of every typed character
+  function done(){busy=false;bottom();if(mark>=0){srOut.textContent=out.textContent.slice(mark).trim();mark=-1}}
 
   function intro(){
     clearTimeout(timer);busy=true;out.textContent="";form.hidden=true;
